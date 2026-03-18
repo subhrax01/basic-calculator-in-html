@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Calculator</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: Arial;
+    }
+
+    .calculator {
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    #display {
+        width: 100%;
+        height: 60px;
+        font-size: 24px;
+        text-align: right;
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        padding: 10px;
+        outline: none;
+        background: rgba(255,255,255,0.2);
+        color: white;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 60px);
+        gap: 10px;
+    }
+
+    button {
+        height: 60px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .num {
+        background: rgba(255,255,255,0.2);
+        color: white;
+    }
+
+    .op {
+        background: #ff9f43;
+        color: white;
+    }
+
+    .equal {
+        background: #2ed573;
+        color: white;
+        grid-column: span 2;
+    }
+
+    .clear {
+        background: #ff4757;
+        color: white;
+        grid-column: span 2;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="op" onclick="press('/')">÷</button>
+        <button class="op" onclick="press('*')">×</button>
+
+        <button class="num" onclick="press('7')">7</button>
+        <button class="num" onclick="press('8')">8</button>
+        <button class="num" onclick="press('9')">9</button>
+        <button class="op" onclick="press('-')">−</button>
+
+        <button class="num" onclick="press('4')">4</button>
+        <button class="num" onclick="press('5')">5</button>
+        <button class="num" onclick="press('6')">6</button>
+        <button class="op" onclick="press('+')">+</button>
+
+        <button class="num" onclick="press('1')">1</button>
+        <button class="num" onclick="press('2')">2</button>
+        <button class="num" onclick="press('3')">3</button>
+        
+        <button class="num" onclick="press('0')">0</button>
+        <button class="num" onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+function press(val) {
+    document.getElementById("display").value += val;
+}
+
+function calculate() {
+    try {
+        let result = eval(document.getElementById("display").value);
+        document.getElementById("display").value = result;
+    } catch {
+        alert("Invalid Input");
+    }
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+// keyboard support 🔥
+document.addEventListener("keydown", function(e) {
+    const key = e.key;
+    if("0123456789+-*/.".includes(key)) press(key);
+    if(key === "Enter") calculate();
+    if(key === "Backspace") {
+        let d = document.getElementById("display");
+        d.value = d.value.slice(0, -1);
+    }
+});
+</script>
+
+</body>
+</html>
